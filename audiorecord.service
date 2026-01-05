@@ -1,0 +1,16 @@
+[Unit]
+Description=Auto multitrack recorder
+After=multi-user.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/path/to/record_control.py
+Environment=RECORDING_DIR=/path/to/recordings
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+Nice=-15
+
+[Install]
+WantedBy=multi-user.target
